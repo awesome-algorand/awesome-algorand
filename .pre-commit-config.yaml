@@ -7,7 +7,7 @@ repos:
     hooks:
       - id: awesome-lint
         name: Awesome List Lint
-        entry: npx awesome-lint
+        entry: npx awesome-lint README.md
         language: system
         files: README\.md$
         pass_filenames: false
@@ -19,9 +19,14 @@ repos:
         files: README\.md$
         pass_filenames: false
         require_serial: true
-
-  - repo: local
-    hooks:
+      - id: min-stars
+        name: Min GitHub stars on new listings
+        entry: python3 scripts/check-min-stars.py README.md
+        language: system
+        files: README\.md$
+        pass_filenames: false
+        require_serial: true
+        stages: [manual]
       - id: remark-lint
         name: Markdown Lint (remark)
         entry: bash -c 'npx remark --frail --quiet --no-stdout README.md CONTRIBUTING.md'
@@ -29,16 +34,6 @@ repos:
         files: \.(md|markdown)$
         pass_filenames: false
         require_serial: true
-
-  - repo: https://github.com/crate-ci/typos
-    rev: v1.35.4
-    hooks:
-      - id: typos
-        name: Spell Check (typos)
-        files: \.(md|markdown)$
-
-  - repo: local
-    hooks:
       - id: lychee-links
         name: Link Check (lychee)
         entry: lychee
@@ -48,15 +43,19 @@ repos:
         pass_filenames: true
         stages: [manual]
 
+  - repo: https://github.com/crate-ci/typos
+    rev: v1.35.4
+    hooks:
+      - id: typos
+        name: Spell Check (typos)
+        files: \.(md|markdown)$
+
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v5.0.0
     hooks:
       - id: trailing-whitespace
-        exclude: ^indexed_docs/
       - id: end-of-file-fixer
-        exclude: ^indexed_docs/
       - id: check-yaml
-        exclude: ^indexed_docs/
       - id: check-toml
       - id: check-merge-conflict
       - id: mixed-line-ending

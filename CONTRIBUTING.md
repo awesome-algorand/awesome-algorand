@@ -1,44 +1,48 @@
-# Contribution Guidelines
+# Contributing to Awesome Algorand
 
-Please note that this project is released with a
-[Contributor Code of Conduct](code_of_conduct.md). By participating in this
-project you agree to abide by its terms.
+Quick guide for contributing to this curated list of Algorand resources.
 
----
+Please note that this project follows the [Contributor Code of Conduct](code_of_conduct.md).
 
-Please ensure your pull request adheres to the following guidelines:
+## What to Include
 
--   Search previous suggestions before making a new one, as yours may be a duplicate.
--   Suggested packages should be tested and documented.
--   Make an individual pull request for each suggestion. This can be ignored if packages share common theme or functionality, in that case can be in bulk.
--   Use the following format: `[PACKAGE](LINK) - DESCRIPTION.`
--   New categories, or improvements to the existing categorization are welcome.
--   Keep descriptions short and simple, but descriptive.
--   End all descriptions with a full stop/period.
--   Keep resource lists alphabetical by listing name within each section.
--   Check your spelling and grammar.
--   Make sure your text editor is set to remove trailing whitespace.
+- **Yes:** Production-grade Algorand tools, Post-Quantum security libraries, AlgoKit/Puya tooling, AI & agentic infrastructure (MCP, x402, AC2), SDKs, wallets, infrastructure, and high-signal learning resources.
+- **No:** Broken links, archived or unmaintained repos, duplicates, generic multi-chain directories, marketing fluff, or deprecated legacy stacks (PyTeal, Beaker, Reach, AlgoSigner).
+
+## Quality Bar
+
+**All new listings must meet:**
+
+- **5+ GitHub stars** for open-source repositories (exceptions for official `algorand` / `algorandfoundation` / `algorand-devrel` resources).
+- **Active maintenance** (recent commits, releases, or live production operation).
+- **Clear documentation** and working links.
+- **Direct Algorand relevance** (not generic multi-chain link farms).
+
+**Formatting:**
+
+- Use `- [Name](URL) - Brief factual description.`
+- Keep descriptions to one concise sentence, starting with a capital letter and ending with a period.
+- Describe what it does, not marketing claims.
+- Keep entries sorted alphabetically by name within each section.
+- One resource per PR (or a cohesive group sharing the same theme).
+
+**Example:**
+
+```markdown
+- [puya](https://github.com/algorandfoundation/puya) - Official Python to TEAL compiler targeting the Algorand Virtual Machine (AVM).
+```
 
 ## Local Validation
+
+CI runs `awesome-lint`, `remark`, `typos`, `check-list-order.py`, `check-min-stars.py`, and `lychee`. Run the same checks locally:
 
 ```bash
 pip install pre-commit && pre-commit install
 npx awesome-lint README.md
 npx remark --frail --quiet --no-stdout README.md CONTRIBUTING.md
 typos
-python3 scripts/check-list-order.py README.md
-python3 scripts/check-list-order.py --fix README.md  # sort section lists
+python3 scripts/check-list-order.py --fix README.md
+python3 scripts/check-min-stars.py README.md
 ```
 
-This matches CI: awesome-lint, markdown formatting, spell check, list order, and link checks.
-
-Thank you for your suggestions!
-
-## Updating your PR
-
-A lot of times, making a PR adhere to the standards above can be difficult.
-If the maintainers notice anything that we'd like changed, we'll ask you to
-edit your PR before we merge it. There's no need to open a new PR, just edit
-the existing one. If you're not sure how to do that,
-[here is a guide](https://github.com/RichardLitt/knowledge/blob/master/github/amending-a-commit-guide.md)
-on the different ways you can update your PR so that we can merge it.
+Questions or suggestions? [Open an issue](https://github.com/awesome-algorand/awesome-algorand/issues).
