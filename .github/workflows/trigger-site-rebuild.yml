@@ -6,9 +6,6 @@ on:
       - main
     paths:
       - README.md
-  schedule:
-    # Daily refresh at 06:00 UTC to keep live stats and podcast feed fresh
-    - cron: "0 6 * * *"
   workflow_dispatch:
 
 permissions:
