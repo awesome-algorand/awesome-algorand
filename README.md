@@ -119,6 +119,7 @@ A curated list of production-grade Algorand tools, Post-Quantum security librari
 - [WAD-26-x402-demo](https://github.com/algorandfoundation/WAD-26-x402-demo) - Reference x402-gated API demo with React client, Express merchant server, and custom Algorand facilitator.
 - [x402 on Algorand](https://x402-doctor.fizzl.eu/algorand) - Daily-checked status index of x402 endpoints accepting USDC on Algorand with seller and per-call pricing.
 - [x402-demo](https://github.com/algorandfoundation/x402-demo) - Official Algorand Foundation reference implementation of the x402 payment protocol on Algorand.
+- [ZeroSignal](https://zerosignal.ai/) - Private, accountless pay-per-message AI chat and local proxy for editors and agents settled on Algorand.
 
 ## Development & Tools
 
@@ -220,6 +221,7 @@ A curated list of production-grade Algorand tools, Post-Quantum security librari
 - [Folks Finance](https://folks.finance/) - Leading decentralized capital markets and lending protocol on Algorand.
 - [Folks Finance JS SDK](https://github.com/Folks-Finance/folks-finance-js-sdk) - Official Folks Finance Algorand Protocol SDK.
 - [Folks Router](https://github.com/Folks-Finance/folks-router) - Swap aggregation and routing SDK on Algorand by Folks Finance.
+- [Haystack](https://hay.app/) - Algorand trading app and router for buying, selling, and swapping ALGO and ASAs.
 - [Lofty](https://www.lofty.ai/) - Tokenized real estate marketplace built on Algorand.
 - [Pact](https://www.pact.fi/) - Decentralized Automated Market Maker (AMM) built on Algorand.
 - [Subtopia](https://subtopia.io/) - Decentralized subscription management platform for dApps and creators accepting ALGO and ASAs.
