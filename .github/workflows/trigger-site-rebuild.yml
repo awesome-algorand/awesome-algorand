@@ -1,0 +1,36 @@
+name: Trigger Site Rebuild
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - README.md
+  schedule:
+    # Daily refresh at 06:00 UTC to keep live stats and podcast feed fresh
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: trigger-site-rebuild
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    name: Trigger Cloudflare Pages deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Cloudflare Pages deploy hook
+        env:
+          DEPLOY_HOOK: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$DEPLOY_HOOK" ]; then
+            echo "::notice::CLOUDFLARE_DEPLOY_HOOK secret is not set; skipping rebuild."
+            exit 0
+          fi
+          curl -fsS -X POST "$DEPLOY_HOOK"
+          echo ""
+          echo "Cloudflare Pages rebuild triggered."
