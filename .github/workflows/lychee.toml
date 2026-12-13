@@ -29,11 +29,7 @@ exclude = [
     "^https://localhost.*",
     # Exclude sites that block automated checkers (403 Forbidden / Cloudflare)
     "^https://explorer\\.perawallet\\.app/.*",
-    "^https://www\\.certik\\.com/.*",
-    "^https://www\\.exodus\\.com/.*",
-    "^https://www\\.immunebytes\\.com/.*",
     "^https://www\\.alphaarcade\\.com/.*",
-    "^https://medium\\.com/.*",
     "^https://algo\\.surf/.*",
     "^https://www\\.npmjs\\.com/package/presign-guard-wallet$",
     "^https://([a-z0-9-]+\\.)?allo\\.info(/.*)?$"

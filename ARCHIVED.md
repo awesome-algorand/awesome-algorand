@@ -94,6 +94,30 @@ Defunct, archived, deprecated, or unmaintained projects and broken links moved o
 - [vim-algorand-teal](https://github.com/aldur/vim-algorand-teal) - Unmaintained since 2023.
 - [WalletConnect Example DApp](https://github.com/algorand/walletconnect-example-dapp) - Legacy WalletConnect v1 demo.
 - [xGov-Guru](https://github.com/SilentRhetoric/xGov-Guru) - Legacy xGov v1 browser.
+- [Algomint](https://app.algomint.io/) - Inactive / wound-down BTC/ETH bridge.
+- [Messina](https://messina.one/) - Inactive bridge with near-zero TVL.
+- [Cometa](https://cometa.farm/) - Deprecated yield farming protocol (TVL $0 on DefiLlama).
+- [Stabilitas](https://stabilitas.finance/) - Dormant / inactive protocol.
+- [Flatter](https://www.flatternft.com/) - Dormant early-era NFT gallery.
+- [STOI](https://stoi.org/) - Dormant / inactive music microDAO.
+- [AlgoRun](https://github.com/algorandfoundation/algorun) - Unmaintained since 2023; superseded by `nodekit`.
+- [algoDEA](https://algodea-docs.bloxbean.com/) - Legacy IntelliJ plugin (`bloxbean/algodea`), unmaintained since 2022.
+- [tealer](https://github.com/crytic/tealer) - Unmaintained since Feb 2024 (pre-Puya/AVM11).
+- [dotnet-algorand-sdk (FrankSzendzielarz)](https://github.com/FrankSzendzielarz/dotnet-algorand-sdk) - Unmaintained since May 2024.
+- [Algorand Visual Studio Extension](https://github.com/FrankSzendzielarz/AlgorandVisualStudio) - Unmaintained since Aug 2024.
+- [swift-algorand-sdk](https://github.com/Jesulonimi21/Swift-Algorand-Sdk) - Unmaintained since Sep 2024.
+- [QRCode Generator](https://github.com/emg110/algorand-qrcode) - Unmaintained since Sep 2024.
+- [Algorand Ballet](https://alexisrondeau.me/algorand-ballet/) - Legacy 2D account graph demo.
+- [Algorand Multiverse](https://algo3d.live/) - Legacy 3D account graph demo.
+
+### Removed (Non-Algorand-Specific or Below Quality Bar)
+
+- [Foundations of Blockchains](https://www.youtube.com/watch?v=KNJGPI0fuFA&list=PLEGCF-WLh2RLOHv_xUGLqRts_9JxrckiA) - Generic blockchain course not specific to Algorand.
+- [Predge](https://api.predge.io/.well-known/x402) - Polymarket (Polygon) signals API; does not build on Algorand.
+- [OpenChainBench](https://openchainbench.com) - Generic multi-chain RPC latency benchmark not specific to Algorand.
+- [Exodus](https://www.exodus.com/) / [Gem Wallet](https://gemwallet.com/) - Generic multi-chain wallets (list focuses on Algorand-native wallets).
+- [Certik](https://www.certik.com/ecosystems/algorand) / [ImmuneBytes](https://www.immunebytes.com) / [Kudelski Security](https://kudelskisecurity.com) / [Ulam Labs](https://ulam.io/software-services/) - Generic multi-chain audit agencies.
+- `corvid-agent/*` & `CorvidLabs/swift-*` (9 repos: `algo-explorer`, `nft-gallery`, `corvid-agent`, `corvid-agent-chat`, `swift-algorand`, `swift-algokit`, `swift-algotest`, `swift-arc`, `swift-mint`) - Removed for falling below the 5+ GitHub star curation bar (0–4 stars each).
 
 ---
 
