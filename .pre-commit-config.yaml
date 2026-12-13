@@ -1,5 +1,5 @@
 # Same validation tools as CI.
-# Install: pip install pre-commit && pre-commit install
+# Install: ./scripts/check.sh --install-hooks (uses uv)
 # Run: pre-commit run --all-files
 
 repos:

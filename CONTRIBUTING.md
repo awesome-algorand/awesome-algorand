@@ -34,15 +34,12 @@ Please note that this project follows the [Contributor Code of Conduct](code_of_
 
 ## Local Validation
 
-CI runs `awesome-lint`, `remark`, `typos`, `check-list-order.py`, `check-min-stars.py`, and `lychee`. Run the same checks locally:
+CI runs `awesome-lint`, `remark`, `typos`, `check-list-order.py`, `check-min-stars.py`, and `lychee`. Run everything locally with a single command:
 
 ```bash
-pip install pre-commit && pre-commit install
-npx awesome-lint README.md
-npx remark --frail --quiet --no-stdout README.md CONTRIBUTING.md
-typos
-python3 scripts/check-list-order.py --fix README.md
-python3 scripts/check-min-stars.py README.md
+./scripts/check.sh                # Run all checks
+./scripts/check.sh --fix          # Auto-sort section lists and run all checks
+./scripts/check.sh --install-hooks # Install pre-commit hooks via uv
 ```
 
 Questions or suggestions? [Open an issue](https://github.com/awesome-algorand/awesome-algorand/issues).
