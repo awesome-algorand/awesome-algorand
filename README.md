@@ -124,6 +124,7 @@ A curated list of production-grade Algorand tools, Post-Quantum security librari
 
 ### Smart Contract Languages & Frameworks
 
+- [akita-sc](https://github.com/akita-protocol/akita-sc) - Modular Algorand TypeScript smart contract suite for ARC-58 abstracted accounts, wallet plugins, and DeFi/social primitives.
 - [d-asa](https://github.com/cusma/d-asa) - Debt Algorand Standard Application reference implementations conforming to ACTUS financial standards.
 - [tealish](https://tealish.tinyman.org/en/latest/) - Readable procedural language compiling to TEAL for fine-grained AVM control.
 - [TEALScript](https://github.com/algorand-devrel/TEALScript) - TypeScript-based smart contract compiler for Algorand.
@@ -214,6 +215,7 @@ A curated list of production-grade Algorand tools, Post-Quantum security librari
 
 > Overview of active protocols built on Algorand. Informational only; do your own research before using any protocol.
 
+- [Akita Hyperspace](https://akita.community/) - Algorand super app combining ad-free social, ARC-58 smart wallets, guild treasuries, and post-quantum AI agents.
 - [Alpha Arcade](https://www.alphaarcade.com/) - Decentralized prediction market platform on Algorand.
 - [Folks Finance](https://folks.finance/) - Leading decentralized capital markets and lending protocol on Algorand.
 - [Folks Finance JS SDK](https://github.com/Folks-Finance/folks-finance-js-sdk) - Official Folks Finance Algorand Protocol SDK.
