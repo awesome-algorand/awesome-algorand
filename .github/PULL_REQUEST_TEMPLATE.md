@@ -5,7 +5,7 @@
 - **Section:**
 
 ## Checklist
-- [ ] Meets the quality bar in [CONTRIBUTING.md](CONTRIBUTING.md) (active maintenance, 5+ GitHub stars for new open-source listings)
+- [ ] Meets the quality bar in [CONTRIBUTING.md](https://github.com/awesome-algorand/awesome-algorand/blob/main/CONTRIBUTING.md) (active maintenance, 5+ GitHub stars for new open-source listings)
 - [ ] Follows `- [Name](URL) - One-sentence factual description.` format
 - [ ] Alphabetical within its section (run `python3 scripts/check-list-order.py --fix README.md`)
 - [ ] Links verified and working
