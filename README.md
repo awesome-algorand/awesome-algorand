@@ -61,8 +61,8 @@ A curated list of production-grade Algorand tools, Post-Quantum security librari
 - [algokit-py](https://github.com/algorandfoundation/algokit-py) - Official AlgoKit Python monorepo.
 - [algokit-ts](https://github.com/algorandfoundation/algokit-ts) - Official AlgoKit TypeScript monorepo combining Utils, Subscriber, and Client Generator.
 - [algokit-utils-py](https://github.com/algorandfoundation/algokit-utils-py) - High-level Python utility library for Algorand transactions, ASAs, and smart contracts.
+- [Algorand TypeScript Testing](https://github.com/algorandfoundation/algorand-typescript-testing) - TypeScript unit testing framework for Algorand TypeScript smart contracts without running a node.
 - [algorand-python-testing](https://github.com/algorandfoundation/algorand-python-testing) - Python unit testing framework for Algorand Python smart contracts without running a node.
-- [algorand-TypeScript-testing](https://github.com/algorandfoundation/algorand-TypeScript-testing) - TypeScript unit testing framework for Algorand TypeScript smart contracts without running a node.
 - [puya](https://github.com/algorandfoundation/puya) - Official Python to TEAL compiler targeting the Algorand Virtual Machine (AVM).
 - [puya-sol](https://github.com/algorandfoundation/puya-sol) - Solidity frontend for the Puya compiler targeting the Algorand Virtual Machine (AVM).
 - [puya-ts](https://github.com/algorandfoundation/puya-ts) - Official TypeScript to TEAL compiler frontend built on Puya.
@@ -71,10 +71,10 @@ A curated list of production-grade Algorand tools, Post-Quantum security librari
 
 > Official production-ready starter templates for bootstrapping Algorand applications. Refer to [Creating AlgoKit Templates](https://dev.algorand.co/algokit/custom-algokit-templates) to author custom templates.
 
+- [AlgoKit TypeScript Template](https://github.com/algorandfoundation/algokit-typescript-template) - Starter template for Algorand TypeScript smart contract projects.
 - [algokit-fullstack-template](https://github.com/algorandfoundation/algokit-fullstack-template) - Fullstack baseline combining smart contracts and a web frontend in one workspace.
 - [algokit-python-template](https://github.com/algorandfoundation/algokit-python-template) - Starter template for Algorand Python smart contract projects.
 - [algokit-react-frontend-template](https://github.com/algorandfoundation/algokit-react-frontend-template) - React frontend baseline with Algorand wallet and typed client integration.
-- [algokit-TypeScript-template](https://github.com/algorandfoundation/algokit-TypeScript-template) - Starter template for Algorand TypeScript smart contract projects.
 
 ## Post-Quantum Cryptography & Security
 
