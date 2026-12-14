@@ -42,6 +42,9 @@ Defunct, archived, deprecated, or unmaintained projects and broken links moved o
 
 ### Deprecated Legacy Stacks & Unmaintained Projects
 
+- [dart-algorand-sdk](https://pub.dev/packages/algorand_dart) - Dart/Flutter Algorand SDK; last pub.dev publish Mar 2022 (pre-Dart 3) and upstream untouched since Feb 2024.
+- [irulan](https://irulan.dev/) - Smart contract deployment web app (`thencc/Irulan`, 4 stars); unmaintained since Jun 2023.
+- [Vantage Point Security](https://www.vpsec.io/) - Former Algorand smart contract auditor; pivoted away from Algorand on homepage and historical reports repo untouched since Jun 2023.
 - [pyteal](https://github.com/algorand/pyteal) - Legacy Python AST smart contract DSL; superseded by Algorand Python (`puya`).
 - [pyteal-utils](https://github.com/algorand/pyteal-utils) - Legacy PyTeal utilities; unmaintained since 2023.
 - [beaker](https://github.com/algorandfoundation/beaker) - Legacy PyTeal framework; superseded by AlgoKit + Algorand Python (`puya`).
