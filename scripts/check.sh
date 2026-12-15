@@ -66,6 +66,9 @@ else
   echo "Skipping typos (not installed). Install with: brew install typos-cli" >&2
 fi
 
+echo "==> Testing min-stars checker"
+python3 -B -m unittest scripts/test_check_min_stars.py
+
 echo "==> Checking minimum GitHub stars on new listings"
 if command -v gh >/dev/null 2>&1; then
   python3 scripts/check-min-stars.py README.md

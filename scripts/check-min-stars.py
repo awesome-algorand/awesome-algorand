@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Fail if newly added GitHub README listings have fewer than 5 stars."""
+"""Fail if newly added README listings reference GitHub repos with fewer than 5 stars.
+
+Scans every GitHub repository link in newly added listings, including links in
+the description, not only the listing's primary URL.
+"""
 
 from __future__ import annotations
 
@@ -9,16 +13,54 @@ import os
 import re
 import subprocess
 import sys
+from collections import Counter
 from pathlib import Path
+from urllib.parse import urlsplit
 
 ITEM_RE = re.compile(r"^- \[([^\]]+)\]\(([^)]+)\)")
-GH_REPO_RE = re.compile(
-    r"^https?://github\.com/([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]+)/?(?:\.git)?$",
-    re.IGNORECASE,
+URL_RE = re.compile(r"https?://[^\s<>()\[\]`\"']+", re.IGNORECASE)
+SLUG_PART_RE = re.compile(r"^[A-Za-z0-9_.-]+$")
+OFFICIAL_OWNERS = frozenset({"algorand", "algorandfoundation", "algorand-devrel"})
+NON_REPO_OWNERS = frozenset(
+    {
+        "about",
+        "account",
+        "collections",
+        "contact",
+        "customer-stories",
+        "dashboard",
+        "enterprise",
+        "events",
+        "explore",
+        "features",
+        "github",
+        "issues",
+        "join",
+        "login",
+        "marketplace",
+        "new",
+        "notifications",
+        "organizations",
+        "orgs",
+        "pricing",
+        "pulls",
+        "readme",
+        "resources",
+        "search",
+        "security",
+        "settings",
+        "signup",
+        "site",
+        "solutions",
+        "sponsors",
+        "stars",
+        "team",
+        "topics",
+        "trending",
+        "watching",
+    }
 )
-SKIP_OWNERS = frozenset(
-    {"topics", "orgs", "marketplace", "settings", "github", "algorand", "algorandfoundation", "algorand-devrel"}
-)
+SKIP_OWNERS = NON_REPO_OWNERS | OFFICIAL_OWNERS
 MIN_STARS = 5
 DEFAULT_README = Path("README.md")
 
@@ -39,36 +81,64 @@ def resolve_base(explicit: str | None) -> str | None:
     return None
 
 
-def listing_repos(line: str) -> str | None:
-    item = ITEM_RE.match(line.strip())
-    if not item:
+def github_repo_from_url(url: str) -> str | None:
+    try:
+        parsed = urlsplit(url)
+    except ValueError:
         return None
-    match = GH_REPO_RE.match(item.group(2).strip())
-    if not match:
+    if parsed.scheme.lower() not in ("http", "https"):
         return None
-    owner, name = match.group(1), match.group(2)
-    if name.endswith(".git"):
+    if (parsed.hostname or "").lower() not in ("github.com", "www.github.com"):
+        return None
+    segments = [segment for segment in parsed.path.split("/") if segment]
+    if len(segments) < 2:
+        return None
+    owner, name = segments[0], segments[1]
+    if name.lower().endswith(".git"):
         name = name[:-4]
+    if not SLUG_PART_RE.fullmatch(owner) or not SLUG_PART_RE.fullmatch(name):
+        return None
     if owner.lower() in SKIP_OWNERS:
         return None
     return f"{owner}/{name}"
 
 
-def repos_from(text: str) -> dict[str, str]:
-    found: dict[str, str] = {}
-    for line in text.splitlines():
-        slug = listing_repos(line)
-        if slug:
-            found.setdefault(slug.lower(), slug)
+def repos_in_line(line: str) -> list[str]:
+    found: list[str] = []
+    seen: set[str] = set()
+    for match in URL_RE.finditer(line):
+        url = match.group(0).rstrip(".,;:!?'\"")
+        slug = github_repo_from_url(url)
+        if slug is None:
+            continue
+        key = slug.lower()
+        if key not in seen:
+            seen.add(key)
+            found.append(slug)
     return found
 
 
-def added_repos(base: str, readme: Path) -> list[str]:
+def added_lines(base: str, readme: Path) -> list[str]:
     shown = git_ok(["show", f"{base}:{readme.as_posix()}"])
     old_text = shown.stdout if shown.returncode == 0 else ""
-    old = repos_from(old_text)
-    current = repos_from(readme.read_text(encoding="utf-8"))
-    return [current[key] for key in current.keys() - old.keys()]
+    remaining_old = Counter(old_text.splitlines())
+    added: list[str] = []
+    for line in readme.read_text(encoding="utf-8").splitlines():
+        if remaining_old[line] > 0:
+            remaining_old[line] -= 1
+        else:
+            added.append(line)
+    return added
+
+
+def added_repos(base: str, readme: Path) -> list[str]:
+    found: dict[str, str] = {}
+    for line in added_lines(base, readme):
+        if not ITEM_RE.match(line.strip()):
+            continue
+        for slug in repos_in_line(line):
+            found.setdefault(slug.lower(), slug)
+    return list(found.values())
 
 
 def star_counts(slugs: list[str]) -> dict[str, int | None]:
@@ -134,7 +204,10 @@ def main() -> int:
             print(f"  {line}", file=sys.stderr)
         return 1
 
-    print(f"checked {len(repos)} new GitHub listing(s); all have {args.min_stars}+ stars")
+    print(
+        f"checked {len(repos)} new GitHub listing repo(s); "
+        f"all have {args.min_stars}+ stars"
+    )
     return 0
 
 

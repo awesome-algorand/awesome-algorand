@@ -64,6 +64,9 @@ jobs:
     - name: Check README list order
       run: python3 scripts/check-list-order.py README.md
 
+    - name: Test min-stars checker
+      run: python3 -B -m unittest scripts/test_check_min_stars.py
+
   min-stars:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest

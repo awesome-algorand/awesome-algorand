@@ -13,7 +13,7 @@ Please note that this project follows the [Contributor Code of Conduct](code_of_
 
 **All new listings must meet:**
 
-- **5+ GitHub stars** for open-source repositories (exceptions for official `algorand` / `algorandfoundation` / `algorand-devrel` resources).
+- **5+ GitHub stars** for open-source repositories — this applies to every GitHub repo linked in a new entry, including one in the description, not only the primary URL (exceptions for official `algorand` / `algorandfoundation` / `algorand-devrel` resources).
 - **Active maintenance** (recent commits, releases, or live production operation).
 - **Clear documentation** and working links.
 - **Direct Algorand relevance** (not generic multi-chain link farms).
