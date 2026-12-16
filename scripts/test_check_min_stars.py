@@ -274,6 +274,7 @@ class CheckMinStarsTests(unittest.TestCase):
                 "- [Foo](https://github.com/acme/foo) - Foo.\n", encoding="utf-8"
             )
             env = os.environ.copy()
+            env.pop("GITHUB_BASE_REF", None)
             env["PATH"] = f"{self.bin}{os.pathsep}{env.get('PATH', '')}"
             result = subprocess.run(
                 [sys.executable, str(SCRIPT), "README.md"],
