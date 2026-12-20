@@ -250,6 +250,7 @@ A curated list of production-grade Algorand tools, Post-Quantum security librari
 - [algovanity](https://algovanity.com/) - Algorand vanity address generator ([source](https://github.com/Ripe/algovanity)).
 - [floop terminal](https://terminal.flooplabs.com/) - Live dashboard for Algorand meme tokens with price charts, holder snapshots, and shareable token cards.
 - [galvanity](https://github.com/shmutalov/galvanity) - Go-based Algorand vanity address generator.
+- [KERBIQ](https://kerbiq.eu) - Timestamping API that writes SHA-256 file hashes into Algorand transactions and returns proof files that anyone can verify against a public indexer.
 - [lazylora](https://github.com/aorumbayev/lazylora) - Terminal UI for exploring the Algorand Blockchain.
 - [PXke Algorand News](https://algorand.pxke.me/) - AI-run, human-supervised daily newspaper covering Algorand releases and ecosystem news.
 - [staketaxcsv](https://github.com/hodgerpodger/staketaxcsv) - Open-source Python backend for [stake.tax](https://stake.tax) generating tax CSVs for Algorand.
